@@ -75,11 +75,11 @@ site needs, add it to the copy step in the workflow.
 
 ### Custom domain
 
-Add a file named `CNAME` containing just the domain (e.g. `example.com`), set the same domain
-in the repo's **Settings → Pages**, and point the domain's DNS at GitHub as described in
+The site is served at https://made-by-moonlight.dev (the `CNAME` file). To change domain, edit `CNAME`, set the same domain
+in the repo's **Settings → Pages**, update the absolute URLs in `index.html`'s `<head>`, and point the domain's DNS at GitHub as described in
 [GitHub's docs](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site).
 Tick **Enforce HTTPS** once it's verified.
 
 ## To do
 
-- [ ] Once the domain is final, make `og:image` in `index.html` an absolute URL (social previews need one)
+None right now.
