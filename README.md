@@ -82,5 +82,5 @@ Tick **Enforce HTTPS** once it's verified.
 
 ## To do
 
-- [ ] Links still to add: itch.io, a Grim devlog/page, an email address
+- [ ] Links still to add: a Grim devlog/page, an email address
 - [ ] Once the domain is final, make `og:image` in `index.html` an absolute URL (social previews need one)
