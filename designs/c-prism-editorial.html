@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>C · Prism Editorial — Made by Moonlight</title>
+<link rel="icon" href="../assets/brand/owl-heart.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400;62..125,800;62..125,900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Direction C — Prism Editorial: bold, graphic, magazine-like. Near-black,
+   huge condensed type, the five logo colours as hard stripes, mono details. */
+:root{
+  --bg:#0a0a0c; --fg:#f2f2f2; --dim:#9a9aa3; --rule:#2a2a30;
+  --blue:#3b9bff; --violet:#9b45f5; --pink:#ff3d8f; --orange:#ff9a3c; --yellow:#ffd93b;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Archivo,system-ui,sans-serif}
+img{display:block;max-width:100%}
+a{color:var(--fg)}
+.mono{font-family:"JetBrains Mono",monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.wrap{padding-inline:clamp(1.25rem,4vw,3.5rem)}
+
+.stripe{display:flex;height:10px}
+.stripe i{flex:1}
+.stripe i:nth-child(1){background:var(--blue)} .stripe i:nth-child(2){background:var(--violet)}
+.stripe i:nth-child(3){background:var(--pink)} .stripe i:nth-child(4){background:var(--orange)}
+.stripe i:nth-child(5){background:var(--yellow)}
+
+header.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:1.25rem;border-bottom:1px solid var(--rule)}
+header.top nav{display:flex;gap:1.5rem}
+header.top nav:last-child{justify-content:flex-end}
+header.top nav a{text-decoration:none}
+header.top nav a:hover{color:var(--pink)}
+header.top img{width:44px}
+
+.hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem;padding-block:3rem 4rem;border-bottom:1px solid var(--rule)}
+.hero .meta{grid-column:1/-1;display:flex;justify-content:space-between}
+h1{grid-column:1/-1;margin:0;font-weight:900;font-stretch:62%;text-transform:uppercase;
+  font-size:clamp(4rem,17vw,15rem);line-height:.82;letter-spacing:-.01em}
+h1 span{display:block}
+h1 .c1{color:var(--blue)} h1 .c2{color:var(--pink)} h1 .c3{color:var(--yellow)}
+.hero .intro{grid-column:1/8;font-size:1.25rem;line-height:1.45;margin:1.5rem 0 0}
+.hero .logo{grid-column:9/13;justify-self:end;align-self:end;width:min(240px,100%)}
+.cta{display:inline-flex;gap:.75rem;align-items:center;margin-top:1.5rem;font-weight:800;text-decoration:none;
+  border-bottom:3px solid var(--pink);padding-bottom:.2rem}
+
+.index{border-bottom:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:4rem 1fr 1fr auto;gap:1.5rem;align-items:center;padding-block:1.5rem;
+  border-top:1px solid var(--rule);text-decoration:none}
+.row:first-child{border-top:0}
+.row h3{margin:0;font-size:clamp(1.6rem,3.5vw,2.6rem);font-weight:800;font-stretch:75%;text-transform:uppercase}
+.row .sw{width:120px;aspect-ratio:3/2;border-radius:4px;display:grid;place-items:center;color:var(--bg);font:500 .7rem "JetBrains Mono",monospace}
+.row:hover h3{color:var(--pink)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule)}
+.split > div{padding:4rem clamp(1.25rem,4vw,3.5rem)}
+.split > div + div{border-left:1px solid var(--rule)}
+h2{margin:.5rem 0 1rem;font-weight:900;font-stretch:70%;text-transform:uppercase;font-size:clamp(2.5rem,5vw,4rem);line-height:.9}
+.split p{color:var(--dim);max-width:32rem;font-size:1.05rem}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-block:2rem}
+@media (max-width:820px){
+  .hero .intro,.hero .logo{grid-column:1/-1;justify-self:start}
+  .split{grid-template-columns:1fr}.split > div + div{border-left:0;border-top:1px solid var(--rule)}
+  .row{grid-template-columns:2.5rem 1fr auto}.row .mono.cat{display:none}
+}
+</style>
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<header class="top wrap">
+  <nav aria-label="Main"><a href="#">Work</a><a href="#">About</a></nav>
+  <a href="#" aria-label="Made by Moonlight home"><img src="../assets/brand/owl-heart.svg" alt=""></a>
+  <nav aria-label="Secondary"><a href="#">Journal</a><a href="#">Contact</a></nav>
+</header>
+
+<section class="hero wrap">
+  <div class="meta mono"><span>Vol. 01</span><span>Made after dark</span><span>Est. [Year]</span></div>
+  <h1><span class="c1">Made</span><span class="c2">by</span><span class="c3">Moonlight</span></h1>
+  <div class="intro">One or two sentences about what you make and the people you make it for. Bold, direct and in your voice.
+    <br><a class="cta" href="#">View the work →</a></div>
+</section>
+
+<section class="index wrap" aria-label="Selected work">
+  <a class="row" href="#"><span class="mono">01</span><h3>Project name</h3><span class="mono cat">[Category] · [Year]</span><span class="sw" style="background:var(--blue)">IMG</span></a>
+  <a class="row" href="#"><span class="mono">02</span><h3>Project name</h3><span class="mono cat">[Category] · [Year]</span><span class="sw" style="background:var(--violet)">IMG</span></a>
+  <a class="row" href="#"><span class="mono">03</span><h3>Project name</h3><span class="mono cat">[Category] · [Year]</span><span class="sw" style="background:var(--pink)">IMG</span></a>
+  <a class="row" href="#"><span class="mono">04</span><h3>Project name</h3><span class="mono cat">[Category] · [Year]</span><span class="sw" style="background:var(--orange)">IMG</span></a>
+</section>
+
+<section class="split">
+  <div><span class="mono">About</span><h2>Night shift<br>creative</h2><p>A paragraph about you and how you work. Short, confident sentences suit this layout.</p><a class="cta" href="#">More about us →</a></div>
+  <div><span class="mono">Contact</span><h2>Got an<br>idea?</h2><p>Commissions, collaborations, or just a hello.</p><a class="cta" href="#">[your@email] →</a></div>
+</section>
+
+<footer class="wrap mono"><span>© 2026 Made by Moonlight</span><span>Instagram · TikTok · Email</span></footer>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</body>
+</html>

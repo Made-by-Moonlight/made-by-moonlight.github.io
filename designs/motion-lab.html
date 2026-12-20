@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motion lab · Made by Moonlight</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--ink:#0e121c;--moon:#f4efd8;--dim:#8a8f9c;--line:#262b38;--bad:#ff5a5a;--good:#5fd39a}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--moon);font:13px/1.4 ui-monospace,"Geist Mono",Menlo,monospace;min-height:100vh;
+  display:grid;grid-template-columns:1fr 320px}
+.sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.view{position:relative;display:grid;place-items:center;min-height:100vh}
+.box{position:relative;width:min(60vh,52vw);aspect-ratio:1;z-index:2}
+.box::after{content:"";position:absolute;inset:-1px;border:1px dashed var(--line);border-radius:6px;pointer-events:none}
+.panel{position:relative;z-index:3;border-left:1px solid var(--line);padding:20px;display:flex;flex-direction:column;gap:18px;background:#0b0e16}
+h1{font-size:14px;font-weight:600;letter-spacing:.04em}
+h2{font-size:11px;font-weight:500;color:var(--dim);text-transform:uppercase;letter-spacing:.12em;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--moon);color:var(--ink);border-color:var(--moon)}
+button:focus-visible{outline:2px solid var(--moon);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--moon)}
+.time{display:flex;justify-content:space-between;color:var(--dim);margin-top:4px}
+.sw{display:flex;flex-wrap:wrap;gap:4px}
+.sw span{width:18px;height:18px;border-radius:4px;border:1px solid #fff2}
+.check{padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+.check.ok{border-color:#5fd39a55;color:var(--good)}
+.check.bad{border-color:#ff5a5a66;color:var(--bad)}
+.note{color:var(--dim)}
+label{display:flex;gap:8px;align-items:center;color:var(--dim)}
+</style>
+</head>
+<body>
+<canvas class="sky"></canvas>
+<main class="view"><div class="box" id="box"></div></main>
+<aside class="panel">
+  <h1>Motion lab</h1>
+  <p class="note">Plays each logo's motion script (<code>*.motion.json</code>) on its own, for checking timing before it goes into the site. Space = play / pause, ← → = step 50 ms.</p>
+  <div><h2>Logo</h2><div class="row" id="logos"></div></div>
+  <div><h2>Script</h2><div class="row" id="scripts"></div></div>
+  <div>
+    <h2>Timeline</h2>
+    <div class="row"><button id="play">Play</button><button id="pause">Pause</button>
+      <label><input type="checkbox" id="loop" checked> loop</label></div>
+    <input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Scrub" style="margin-top:10px">
+    <div class="time"><span id="t">0 ms</span><span id="len">0 ms</span></div>
+  </div>
+  <div><h2>Speed</h2><div class="row" id="speeds"></div></div>
+  <div>
+    <h2>Colours</h2>
+    <p class="note" style="margin-bottom:6px">In the logo</p><div class="sw" id="palette"></div>
+    <p class="note" style="margin:10px 0 6px">Drawn by the effects in this run</p><div class="sw" id="used"></div>
+    <div class="check" id="check" style="margin-top:10px">–</div>
+  </div>
+</aside>
+<script type="module">
+import { Mark, Sky } from '../js/owl.js';
+
+const LOGOS = {
+  owl: '../assets/brand/owl-heart.svg',
+  ninox: '../assets/projects/ninox/logo.svg',
+  plumage: '../assets/projects/plumage/logo.svg',
+  grim: '../assets/projects/grim/logo.svg',
+};
+const box = document.getElementById('box');
+const sky = new Sky(document.querySelector('.sky'));
+const marks = {};
+let mark = null, script = 'enter', rate = 1, run = null, length = 1000, raf = 0;
+
+const $ = (id) => document.getElementById(id);
+const buttons = (host, items, pick) => {
+  host.innerHTML = '';
+  items.forEach((k) => {
+    const b = document.createElement('button'); b.textContent = k; b.dataset.k = k;
+    b.addEventListener('click', () => pick(k)); host.appendChild(b);
+  });
+};
+const press = (host, k) => host.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === String(k)));
+
+async function load(key) {
+  if (!marks[key]) marks[key] = await Mark.load(LOGOS[key], box);
+  Object.values(marks).forEach((m) => { m.idle(false); m.hide(); });
+  mark = marks[key]; press($('logos'), key);
+  const names = ['intro', 'enter', 'exit'].filter((n) => mark.motion[n]);
+  buttons($('scripts'), names, (n) => { script = n; press($('scripts'), n); start(); });
+  if (!names.includes(script)) script = names.includes('enter') ? 'enter' : names[0];
+  press($('scripts'), script);
+  $('palette').innerHTML = mark.palette.map((c) => `<span title="${c}" style="background:${c}"></span>`).join('');
+  return start();
+}
+
+/** Start the current script from 0 (paused if `paused`). Resolves with its length. */
+function start(paused = false) {
+  sky.clear(); sky.used.clear();
+  sky.setRate(rate); if (!paused) sky.play();
+  mark.play(script, sky, { idle: false });
+  run = mark.run;
+  run.setRate(rate);
+  length = Math.max(run.end, run.done) + 300;
+  $('scrub').max = length; $('len').textContent = `${Math.round(length)} ms`;
+  if (paused) seek(0);
+  else tick();
+  return length;
+}
+function seek(t) {
+  cancelAnimationFrame(raf);
+  run.seek(t);
+  $('scrub').value = t; $('t').textContent = `${Math.round(t)} ms`;
+  report();
+}
+function tick() {
+  cancelAnimationFrame(raf);
+  const loop = () => {
+    const t = run.timer.currentTime ?? 0;
+    $('scrub').value = t; $('t').textContent = `${Math.round(t)} ms`;
+    if (t >= length - 300 && sky.time() - run.t0 >= length) {
+      report();
+      if ($('loop').checked) { start(); return; }
+    }
+    raf = requestAnimationFrame(loop);
+  };
+  raf = requestAnimationFrame(loop);
+  setTimeout(report, 50);
+}
+function report() {
+  const used = [...sky.used];
+  $('used').innerHTML = used.map((c) => `<span title="${c}" style="background:${c}"></span>`).join('');
+  const off = [...new Set([...used.filter((c) => !mark.palette.includes(c)), ...mark.offPalette])];
+  const el = $('check');
+  el.className = 'check ' + (off.length ? 'bad' : 'ok');
+  el.textContent = off.length ? `Not in the logo: ${off.join(', ')}` : 'Every effect colour is one of the logo’s own.';
+}
+
+buttons($('logos'), Object.keys(LOGOS), (k) => load(k));
+buttons($('speeds'), ['1', '0.5', '0.25'], (k) => { rate = +k; press($('speeds'), k); start(); });
+press($('speeds'), '1');
+$('play').addEventListener('click', () => start());
+$('pause').addEventListener('click', () => { cancelAnimationFrame(raf); run.seek(run.timer.currentTime ?? 0); });
+$('scrub').addEventListener('input', (e) => seek(+e.target.value));
+addEventListener('keydown', (e) => {
+  if (e.target.closest('input[type=range]') && e.key.startsWith('Arrow')) return;
+  if (e.key === ' ') { e.preventDefault(); run.anims[0]?.playState === 'paused' ? start() : $('pause').click(); }
+  if (e.key === 'ArrowRight') seek(Math.min(length, +$('scrub').value + 50));
+  if (e.key === 'ArrowLeft') seek(Math.max(0, +$('scrub').value - 50));
+});
+
+/* For scripted storyboards: await lab.open('ninox', 'enter') → length; lab.seek(ms). */
+window.lab = {
+  async open(key, name) { script = name; await load(key); return start(true); },
+  seek, get used() { return [...sky.used]; }, get palette() { return mark.palette; },
+};
+await load(new URLSearchParams(location.search).get('logo') || 'owl');
+window.labReady = true;
+</script>
+</body>
+</html>

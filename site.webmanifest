@@ -1,0 +1,12 @@
+{
+  "name": "Made by Moonlight",
+  "short_name": "Moonlight",
+  "icons": [
+    { "src": "assets/brand/owl-heart-1024.png", "sizes": "1024x1024", "type": "image/png" },
+    { "src": "assets/brand/owl-heart.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#0e121c",
+  "background_color": "#0e121c",
+  "display": "standalone",
+  "start_url": "./"
+}

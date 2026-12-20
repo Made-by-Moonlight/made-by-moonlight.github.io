@@ -1,0 +1,143 @@
+{
+  "about": "Ninox is line art, so it is drawn: the hexagon (with one gold ribbon tracing it), then the head, eyes, body and tail; the dark fill comes in under the lines, then the eyes open. No shine: on the opaque tile it reads as a muddy band, so the sparkle burst carries the finish.",
+  "colors": [
+    "#dab575",
+    "#4d4a48"
+  ],
+  "enter": {
+    "done": 2350,
+    "beats": [
+      {
+        "at": 0,
+        "do": "grow",
+        "parts": "#silhouette",
+        "from": {
+          "scale": 0.94
+        },
+        "dur": 700
+      },
+      {
+        "at": 150,
+        "do": "draw",
+        "parts": "#hexagon",
+        "dur": 1100
+      },
+      {
+        "at": 150,
+        "do": "trail",
+        "along": "#hexagon",
+        "color": "#dab575",
+        "width": 0.05,
+        "dur": 1250,
+        "len": 0.3
+      },
+      {
+        "at": 650,
+        "do": "draw",
+        "parts": ".head",
+        "dur": 420,
+        "stagger": 45
+      },
+      {
+        "at": 950,
+        "do": "draw",
+        "parts": ".eyes",
+        "dur": 450,
+        "stagger": 70
+      },
+      {
+        "at": 1050,
+        "do": "draw",
+        "parts": "#lines .body",
+        "dur": 650,
+        "stagger": 90
+      },
+      {
+        "at": 1350,
+        "do": "draw",
+        "parts": ".tail",
+        "dur": 450,
+        "stagger": 60
+      },
+      {
+        "at": 1250,
+        "do": "fade",
+        "parts": "#body",
+        "dur": 650
+      },
+      {
+        "at": 0,
+        "do": "eyes",
+        "state": "closed"
+      },
+      {
+        "at": 1650,
+        "do": "fade",
+        "parts": "#dark",
+        "dur": 250
+      },
+      {
+        "at": 1950,
+        "do": "eyes",
+        "state": "open",
+        "dur": 380
+      },
+      {
+        "at": 2200,
+        "do": "burst",
+        "n": 36,
+        "speed": 0.7
+      }
+    ]
+  },
+  "exit": {
+    "done": 650,
+    "beats": [
+      {
+        "at": 0,
+        "do": "fade",
+        "parts": "#dark",
+        "from": 1,
+        "to": 0,
+        "dur": 150
+      },
+      {
+        "at": 0,
+        "do": "fade",
+        "parts": "#body",
+        "from": 1,
+        "to": 0,
+        "dur": 300
+      },
+      {
+        "at": 0,
+        "do": "draw",
+        "parts": "#lines",
+        "erase": true,
+        "dur": 380,
+        "ease": "in"
+      },
+      {
+        "at": 80,
+        "do": "draw",
+        "parts": "#hexagon",
+        "erase": true,
+        "dur": 420,
+        "ease": "in"
+      },
+      {
+        "at": 250,
+        "do": "grow",
+        "parts": "#silhouette",
+        "from": {
+          "scale": 0.94
+        },
+        "out": true,
+        "dur": 400
+      }
+    ]
+  },
+  "idle": {
+    "shimmer": false
+  }
+}

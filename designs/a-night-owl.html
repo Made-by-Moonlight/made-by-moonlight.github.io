@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · Night Owl — Made by Moonlight</title>
+<link rel="icon" href="../assets/brand/owl-heart.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Direction A — Night Owl: quiet, starlit, elegant. Deep navy, serif display,
+   the logo is the only burst of colour; everything else is moonlight silver. */
+:root{
+  --night:#0b1026; --night-2:#121937; --line:#252e57;
+  --silver:#e8e9f3; --muted:#9aa0c3; --moon:#f4efd8;
+  --accent:#9b45f5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--silver);font:17px/1.7 Inter,system-ui,sans-serif}
+a{color:var(--moon)}
+img{display:block;max-width:100%}
+.wrap{width:min(100% - 3rem,1100px);margin-inline:auto}
+
+/* starfield: pure CSS, a few layered dots */
+.sky{position:relative;overflow:hidden;
+  background:
+    radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),
+    radial-gradient(1px 1px at 72% 12%,#fff9 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 30%,#fffb 50%,transparent 51%),
+    radial-gradient(1px 1px at 88% 44%,#fff7 50%,transparent 51%),
+    radial-gradient(1px 1px at 22% 62%,#fff6 50%,transparent 51%),
+    radial-gradient(1.5px 1.5px at 60% 70%,#fff9 50%,transparent 51%),
+    radial-gradient(1px 1px at 5% 85%,#fff7 50%,transparent 51%),
+    radial-gradient(1px 1px at 94% 88%,#fff8 50%,transparent 51%),
+    radial-gradient(700px 420px at 50% 40%,#1d2552 0%,transparent 70%),
+    var(--night)}
+
+header.top{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 0}
+.brand{display:flex;gap:.6rem;align-items:center;text-decoration:none;color:var(--silver);
+  font:600 1.35rem/1 "Cormorant Garamond",serif;letter-spacing:.02em}
+.brand img{width:34px;height:34px}
+nav ul{list-style:none;display:flex;gap:2rem;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-size:.9rem;letter-spacing:.12em;text-transform:uppercase}
+nav a:hover{color:var(--silver)}
+
+.hero{text-align:center;padding:4rem 0 7rem}
+.hero img{width:260px;margin:0 auto 2.5rem;filter:drop-shadow(0 0 60px #9b45f566)}
+.kicker{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+h1{font:500 clamp(3rem,8vw,6rem)/1 "Cormorant Garamond",serif;margin:.75rem 0 1.25rem;color:var(--moon)}
+h1 em{font-style:italic}
+.hero p{max-width:34rem;margin:0 auto 2.5rem;color:var(--muted);font-size:1.1rem}
+.btn{display:inline-block;padding:.9rem 2rem;border:1px solid var(--moon);color:var(--moon);
+  text-decoration:none;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;border-radius:999px}
+.btn:hover{background:var(--moon);color:var(--night)}
+
+section{padding:6rem 0;border-top:1px solid var(--line)}
+h2{font:500 2.6rem/1.1 "Cormorant Garamond",serif;color:var(--moon);margin:0 0 .5rem}
+.sub{color:var(--muted);margin:0 0 3rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem}
+.piece .ph{aspect-ratio:4/5;background:var(--night-2);border:1px solid var(--line);border-radius:200px 200px 8px 8px;
+  display:grid;place-items:center;color:var(--muted);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase}
+.piece h3{font:500 1.5rem/1.2 "Cormorant Garamond",serif;margin:1rem 0 .2rem;color:var(--silver)}
+.piece p{margin:0;color:var(--muted);font-size:.95rem}
+
+.phases{display:flex;justify-content:center;gap:1.5rem;margin-bottom:2rem}
+.phases span{width:18px;height:18px;border-radius:50%;background:var(--moon)}
+.phases span:nth-child(1){box-shadow:inset 9px 0 0 var(--night)}
+.phases span:nth-child(2){box-shadow:inset 5px 0 0 var(--night)}
+.phases span:nth-child(4){box-shadow:inset -5px 0 0 var(--night)}
+.phases span:nth-child(5){box-shadow:inset -9px 0 0 var(--night)}
+.story{text-align:center;max-width:40rem;margin-inline:auto}
+.story p{color:var(--muted);font-size:1.1rem}
+
+footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media (max-width:700px){nav ul{gap:1rem}nav a{font-size:.75rem}}
+</style>
+</head>
+<body>
+<div class="sky">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#">Made by Moonlight</a>
+      <nav aria-label="Main"><ul><li><a href="#">Work</a></li><li><a href="#">About</a></li><li><a href="#">Contact</a></li></ul></nav>
+    </header>
+    <div class="hero">
+      <img src="../assets/brand/owl-heart.svg" alt="Made by Moonlight owl logo">
+      <div class="kicker">Handmade · after dark</div>
+      <h1>Made by <em>Moonlight</em></h1>
+      <p>One sentence about what you make. Quiet, considered pieces, crafted in the small hours.</p>
+      <a class="btn" href="#">Explore the collection</a>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Latest pieces</h2>
+    <p class="sub">A small collection, made one at a time.</p>
+    <div class="grid">
+      <article class="piece"><div class="ph">Photo</div><h3>Piece name</h3><p>[Material] · [Price]</p></article>
+      <article class="piece"><div class="ph">Photo</div><h3>Piece name</h3><p>[Material] · [Price]</p></article>
+      <article class="piece"><div class="ph">Photo</div><h3>Piece name</h3><p>[Material] · [Price]</p></article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap story">
+    <div class="phases" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <h2>Why moonlight?</h2>
+    <p>A short paragraph about the story behind the name: the late nights, the owl, the making.</p>
+    <a href="#">Read our story →</a>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Made by Moonlight</span><span><a href="#">Instagram</a> · <a href="#">Email</a></span></div></footer>
+</body>
+</html>

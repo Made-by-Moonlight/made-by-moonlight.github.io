@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/
+
+# Local site build (made by the deploy workflow)
+_site/
+__pycache__/

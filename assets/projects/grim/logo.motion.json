@@ -1,0 +1,21 @@
+{
+  "about": "Grim is handwriting: each letter is revealed along its stroke (the G swept round, r, i, m left to right / top to bottom), then the tagline writes in. White ink wisps trail the pen; nothing else is coloured.",
+  "colors": ["#ffffff"],
+  "enter": { "done": 2650, "beats": [
+    { "at": 0, "do": "sweep", "parts": "#letter-g", "center": [112, 150], "from": -48, "to": -400, "dur": 900, "ease": "inout" },
+    { "at": 0, "do": "trail", "points": [[195, 45], [110, 38], [40, 110], [45, 215], [120, 262], [190, 200], [175, 150]], "color": "#ffffff", "width": 0.03, "dur": 950, "len": 0.35, "alpha": 0.8 },
+    { "at": 800, "do": "wipe", "parts": "#letter-r", "angle": 0, "dur": 450 },
+    { "at": 800, "do": "trail", "points": [[235, 85], [245, 200], [252, 140], [322, 70]], "color": "#ffffff", "width": 0.025, "dur": 500, "len": 0.4, "alpha": 0.7 },
+    { "at": 1200, "do": "wipe", "parts": "#letter-i", "angle": 90, "dur": 380 },
+    { "at": 1500, "do": "wipe", "parts": "#letter-m", "angle": 0, "dur": 650 },
+    { "at": 1500, "do": "trail", "points": [[430, 190], [452, 95], [522, 92], [536, 190], [545, 110], [615, 98], [620, 190]], "color": "#ffffff", "width": 0.025, "dur": 700, "len": 0.35, "alpha": 0.7 },
+    { "at": 2050, "do": "wipe", "parts": "#tagline-a,#tagline-tale,#tagline-of,#tagline-life", "angle": 0, "dur": 320, "stagger": 140 },
+    { "at": 2050, "do": "trail", "points": [[205, 256], [380, 252], [565, 256]], "color": "#ffffff", "width": 0.015, "dur": 750, "len": 0.3, "alpha": 0.6 },
+    { "at": 2550, "do": "shine" },
+    { "at": 2500, "do": "burst", "n": 30, "speed": 0.6 }
+  ]},
+  "exit": { "done": 560, "beats": [
+    { "at": 0, "do": "wipe", "parts": "#letter-g,#letter-r,#letter-i,#letter-m", "angle": 0, "out": true, "dur": 320, "stagger": 70, "ease": "in" },
+    { "at": 0, "do": "fade", "parts": "#tagline-a,#tagline-tale,#tagline-of,#tagline-life", "from": 1, "to": 0, "dur": 250 }
+  ]}
+}

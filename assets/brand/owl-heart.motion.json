@@ -1,0 +1,25 @@
+{
+  "about": "The brand owl. intro = first visit (after the reference video); enter = coming back to it; exit = leaving it.",
+  "colors": ["#3698ff", "#ff3c93", "#ffd637", "#2075eb", "#9842f8", "#ff9742", "#ffffff"],
+  "intro": { "done": 4450, "beats": [
+    { "at": 0, "do": "lineart", "fadeAt": 3600 },
+    { "at": 0, "do": "eyes", "state": "closed" },
+    { "at": 1050, "do": "paint", "ribbonMs": 2000, "revealMs": 750 },
+    { "at": 3600, "do": "pop" },
+    { "at": 4050, "do": "eyes", "state": "open", "dur": 380 },
+    { "at": 5700, "do": "shine", "strong": true },
+    { "at": 5900, "do": "burst", "n": 110, "speed": 1.2 },
+    { "at": 7000, "do": "blink" }
+  ]},
+  "enter": { "done": 2500, "beats": [
+    { "at": 0, "do": "lineart", "speed": 0.45, "fadeAt": 2000, "fadeDur": 500 },
+    { "at": 0, "do": "eyes", "state": "closed" },
+    { "at": 450, "do": "paint", "ribbonMs": 1300, "revealMs": 520 },
+    { "at": 2150, "do": "eyes", "state": "open", "dur": 320 },
+    { "at": 2250, "do": "burst", "n": 50, "speed": 0.8 },
+    { "at": 2350, "do": "shine" }
+  ]},
+  "exit": { "done": 900, "beats": [
+    { "at": 0, "do": "lift", "dur": 520 }
+  ]}
+}

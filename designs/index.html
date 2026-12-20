@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design directions — Made by Moonlight</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/brand/owl-heart.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1a1a1f;color:#eee;font:16px/1.6 system-ui,sans-serif;padding:2rem clamp(1rem,3vw,3rem)}
+h1{margin:0 0 .25rem;font-size:1.8rem}
+.intro{color:#aaa;margin:0 0 2rem;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(520px,1fr));gap:2rem}
+figure{margin:0;background:#26262d;border-radius:14px;overflow:hidden}
+.frame{height:420px;overflow:hidden;position:relative;background:#000}
+/* render each design at desktop width, scaled down */
+.frame iframe{width:1440px;height:1300px;border:0;transform:scale(.4);transform-origin:0 0;pointer-events:none}
+figcaption{padding:1rem 1.25rem}
+figcaption h2{margin:0;font-size:1.15rem}
+figcaption p{margin:.25rem 0 .75rem;color:#aaa}
+figcaption a{color:#ffd93b;font-weight:600;margin-right:1rem}
+.round{margin:3rem 0 1rem;font-size:1rem;letter-spacing:.12em;text-transform:uppercase;color:#aaa}
+.round:first-of-type{margin-top:0}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.frame iframe{transform:scale(.25)}.frame{height:300px}}
+</style>
+</head>
+<body>
+<h1>Made by Moonlight: design directions</h1>
+<p class="intro">Newest first. Round 2: two interactive directions based on current Awwwards winners, with copy written for software projects and hobby games. Round 1 is further down. Open each one full size, as the effects only work properly at full size, and resize the window to see it on mobile.</p>
+
+<h2 class="round">Round 3: full-screen stage (current direction)</h2>
+<div class="grid">
+  <figure>
+    <div class="frame"><iframe src="g-moonlit-stage.html" title="Direction G preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>G · Moonlit Stage</h2><p>Full screen, one scene at a time, after the reference video. The owl's line art draws in pieces, silky ribbons swirl in and paint the colours, the face fills, and the eyes open. Then a shine and a burst of sparkle streaks, over drifting star dust. Each project has its own choreography, in its own colours: Ninox's gold lines are drawn, Plumage's feathers fan out, and Grim is written in by hand. Uses <code>js/owl.js</code>.</p>
+      <a href="g-moonlit-stage.html">Open full size →</a></figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><iframe src="motion-lab.html" title="Motion lab preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>Motion lab</h2><p>Each logo's entrance and exit on its own, from its <code>motion.json</code>: scrub through it, slow it to 0.25×, and check that every effect colour is the logo's own. Storyboards (a frame every 150 ms) are in <code>storyboards/</code>.</p>
+      <a href="motion-lab.html">Open full size →</a></figcaption>
+  </figure>
+</div>
+
+<h2 class="round">Round 2: interactive</h2>
+<div class="grid">
+  <figure>
+    <div class="frame"><iframe src="e-nocturne.html" title="Direction E preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>E · Nocturne</h2><p>The page is one night. Owl-eyes loading screen, a starfield with a moon that waxes as you scroll, then a pinned sideways scroll through your projects. The sky warms hour by hour from midnight blue into the logo colours at dawn. A manifesto lights up word by word, and the owl's eyes follow your cursor at the end.</p>
+      <a href="e-nocturne.html">Open full size →</a></figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><iframe src="f-moonbeam.html" title="Direction F preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>F · Moonbeam</h2><p>Ink and moon, two colours only. Your cursor is a beam of moonlight that reveals a hidden full-colour layer with secret notes ("works on my machine"). Project cards stack as you scroll, an outlined banner runs faster the faster you scroll, and the "Say hi" letters catch the logo colours as your cursor passes.</p>
+      <a href="f-moonbeam.html">Open full size →</a></figcaption>
+  </figure>
+</div>
+
+<h2 class="round">Round 1: static (written for a craft shop, not yet updated)</h2>
+<div class="grid">
+  <figure>
+    <div class="frame"><iframe src="a-night-owl.html" title="Direction A preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>A · Night Owl</h2><p>Quiet, starlit and elegant. Deep navy, a classic serif, and the logo as the only colour. Suits premium, giftable pieces.</p>
+      <a href="a-night-owl.html">Open full size →</a></figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><iframe src="b-sticker-shop.html" title="Direction B preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>B · Sticker Shop</h2><p>Light, playful and loud. Paper background, chunky outlines, every logo colour at full volume. Suits stickers, prints and fun merch.</p>
+      <a href="b-sticker-shop.html">Open full size →</a></figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><iframe src="c-prism-editorial.html" title="Direction C preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>C · Prism Editorial</h2><p>Bold and graphic, like a magazine. Near-black, giant condensed type, rainbow stripes and a numbered project list. Suits a design or art portfolio.</p>
+      <a href="c-prism-editorial.html">Open full size →</a></figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><iframe src="d-dusk-garden.html" title="Direction D preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>D · Dusk Garden</h2><p>Soft, warm and friendly. Pastel dusk tones, rounded shapes and a personal "note from the maker". Suits handmade or cosy craft goods.</p>
+      <a href="d-dusk-garden.html">Open full size →</a></figcaption>
+  </figure>
+  <figure>
+    <div class="frame"><iframe src="../index.html" title="Current site preview" loading="lazy" tabindex="-1"></iframe></div>
+    <figcaption><h2>Current scaffold</h2><p>The starter site as it is now: dark, with a gradient accent. Shown for comparison.</p>
+      <a href="../index.html">Open full size →</a></figcaption>
+  </figure>
+</div>
+</body>
+</html>

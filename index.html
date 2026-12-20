@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made by Moonlight</title>
+<meta name="description" content="Software projects and hobby games by Made by Moonlight.">
+<meta name="theme-color" content="#0e121c">
+<meta property="og:title" content="Made by Moonlight">
+<meta property="og:description" content="Software projects and hobby games by Made by Moonlight.">
+<meta property="og:image" content="assets/brand/owl-heart-1024-ink.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/brand/owl-heart.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/brand/owl-heart-1024-ink.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Direction G — Moonlit Stage
+   Full-screen, one scene at a time. A single stage holds the mark: the owl
+   draws itself on load (vector, in code), then each project scene swaps
+   in that project's own logo with the same colour-sweep. Big project cards
+   sit beside it. "Open project" plays a heart-shaped wipe.
+   Framing from F: ink + moon, Syne + Geist Mono.
+   ========================================================================== */
+:root{
+  --ink:#0e121c; --ink-2:#161b29; --moon:#f4efd8; --dim:#8d8ea0; --line:#ffffff1a;
+  --display:Syne,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.65,0,.35,1); --pad:clamp(1.25rem,3vw,2.5rem);
+}
+*{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){html{scroll-snap-type:y mandatory}}
+body{margin:0;color:var(--moon);font:400 15px/1.6 var(--mono)}
+a{color:inherit}
+.label{font:500 .72rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:-999px;top:1rem;z-index:300;background:var(--moon);color:var(--ink);padding:.5rem 1rem;border-radius:99px}
+.skip:focus{left:1rem}
+.fallback-note{position:fixed;left:var(--pad);bottom:1.5rem;right:var(--pad);z-index:130;margin:0;padding:.8rem 1rem;border-radius:12px;background:#ffd93b;color:var(--ink);text-transform:none;letter-spacing:.02em;line-height:1.5}
+
+/* paper-like grain, very faint */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:150;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- the stage: one fixed box that moves per scene ---------- */
+.stage{position:fixed;inset:0;pointer-events:none;z-index:1}
+.sky{position:absolute;inset:0;width:100%;height:100%}
+.stage__box{position:absolute;left:var(--x);top:var(--y);width:var(--s);aspect-ratio:1;translate:-50% -50%;
+  transition:left 1s var(--ease),top 1s var(--ease),width 1s var(--ease)}
+.stage__halo{position:absolute;inset:-12%;border-radius:50%;filter:blur(60px);opacity:.2;
+  background:conic-gradient(from 200deg,var(--h1,#3b9bff),var(--h2,#9b45f5),var(--h3,#ff3d8f),var(--h4,#ff9a3c),var(--h5,#ffd93b),var(--h1,#3b9bff));
+  animation:halo 3s ease-in-out infinite;transition:opacity .6s}
+@keyframes halo{50%{opacity:.32;transform:scale(1.05)}}
+body[data-stage="home"]    .stage{--x:50%;--y:41%;--s:min(50vh,64vw)}
+body[data-stage="project"] .stage{--x:27%;--y:52%;--s:min(46vh,34vw)}
+body[data-stage="contact"] .stage{--x:50%;--y:27%;--s:min(28vh,44vw)}
+
+/* ---------- HUD: tiny, out of the way (like the reference) ---------- */
+.hud{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:1.1rem var(--pad);pointer-events:none}
+.hud > *{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1rem/1 var(--display);letter-spacing:-.01em}
+.brand img{width:30px;opacity:0;transform:scale(.6);transition:opacity .5s,transform .5s var(--ease)}
+body:not([data-kind="home"]):not([data-kind="contact"]) .brand img{opacity:1;transform:none}
+.where{color:var(--dim);text-align:right}
+.where b{color:var(--moon);font-weight:500}
+
+.dots{position:fixed;right:var(--pad);top:50%;translate:0 -50%;z-index:20;display:grid;gap:.4rem;list-style:none;margin:0;padding:0}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--dim);transition:transform .3s,background .3s}
+.dots button[aria-current="true"]::before{background:var(--moon);transform:scale(1.7)}
+
+/* ---------- scenes ---------- */
+.scene{position:relative;z-index:2;min-height:100vh;min-height:100svh;scroll-snap-align:start;padding:5rem var(--pad) 2rem}
+
+.home{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:9vh}
+.home h1{margin:0;font:800 clamp(2.4rem,5.1vw,5.6rem)/.9 var(--display);letter-spacing:-.045em;text-transform:uppercase}
+.home .scroll{position:absolute;left:var(--pad);bottom:1.9rem;color:var(--dim)}
+.rise{opacity:0;transform:translateY(24px)}
+.is-ready .rise{opacity:1;transform:none;transition:opacity 1s ease,transform 1.2s var(--ease)}
+.is-ready .rise + .rise{transition-delay:.15s}
+
+.project{display:grid;grid-template-columns:1fr 1.05fr;gap:var(--pad);align-items:stretch;padding-right:calc(var(--pad) + 2.5rem)}
+.card{grid-column:2;border-radius:30px;background:var(--c);color:var(--ink);padding:clamp(1.5rem,3vw,2.75rem);
+  display:flex;flex-direction:column;justify-content:space-between;gap:2rem;min-height:calc(100svh - 7rem)}
+.card__top{display:flex;justify-content:space-between;align-items:start;gap:1rem}
+.card__num{font:800 clamp(3.5rem,8vw,7.5rem)/.8 var(--display);letter-spacing:-.05em}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end}
+.chips span{border:1.5px solid var(--ink);border-radius:99px;padding:.25rem .7rem}
+.card h2{margin:0 0 .75rem;font:800 clamp(2.4rem,5vw,4.8rem)/.92 var(--display);letter-spacing:-.04em;text-transform:uppercase}
+.card p{margin:0;max-width:34rem;font-size:1rem}
+.card__links{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.25rem;border-radius:99px;border:1.5px solid var(--ink);
+  background:var(--ink);color:var(--moon);text-decoration:none;font:500 .9rem var(--mono);cursor:pointer}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--moon)}
+
+.contact{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:0}
+.contact .about{max-width:40rem;color:var(--dim);margin:0 0 2rem}
+.contact h2 .word{display:inline-block;white-space:nowrap}
+.contact h2{margin:0;font:800 clamp(3.4rem,15vw,13rem)/.8 var(--display);letter-spacing:-.06em;text-transform:uppercase;user-select:none}
+.contact h2 span{display:inline-block;transition:color .6s,transform .6s var(--ease)}
+.contact h2 span.lit{transition:color 0s,transform .2s var(--ease);transform:translateY(-.06em) rotate(var(--rot))}
+.links{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;margin:2rem 0 3rem;font:700 1.1rem var(--display)}
+.links a{text-decoration:none;border-bottom:2px solid var(--moon);padding-bottom:.15rem}
+.links a:hover{color:#ffd93b;border-color:#ffd93b}
+.foot{align-self:stretch;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);padding:1.25rem 0;color:var(--dim)}
+
+/* ---------- phones ---------- */
+@media (max-width:760px){
+  .where,.dots{display:none}
+  body[data-stage="home"]    .stage{--x:50%;--y:38%;--s:min(42vh,78vw)}
+  body[data-stage="project"] .stage{--x:50%;--y:24%;--s:min(28vh,56vw)}
+  body[data-stage="contact"] .stage{--x:50%;--y:22%;--s:min(22vh,46vw)}
+  .project{grid-template-columns:1fr;padding-right:var(--pad);padding-top:calc(44vh)}
+  .card{grid-column:1;min-height:0}
+  .project{padding-bottom:6rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage__box,.rise,.is-ready .rise{transition:none}
+  .stage__halo{animation:none}
+  .contact h2 span,.contact h2 span.lit{transition:none;transform:none}
+}
+</style>
+</head>
+<body data-kind="home" data-stage="home">
+
+<a class="skip" href="#p1">Skip to projects</a>
+
+<!-- The stage: marks are mounted here by script -->
+<div class="stage" aria-hidden="true"><div class="stage__box"><div class="stage__halo"></div></div><canvas class="sky"></canvas></div>
+
+<header class="hud">
+  <a class="brand" href="#home"><img src="assets/brand/owl-heart.svg" alt=""><span>Made by Moonlight</span></a>
+  <div class="where label" aria-live="polite"><b class="where__num">00</b> / 04 · <span class="where__name">Home</span></div>
+</header>
+
+<nav aria-label="Scenes"><ul class="dots"></ul></nav>
+
+
+<main>
+  <section class="scene home" id="home" data-mark="owl" data-name="Home">
+    <h1 class="rise">Made by Moonlight</h1>
+    <span class="scroll label rise">Scroll ↓</span>
+  </section>
+
+  <!-- One scene per project. data-mark = the project's layered logo (assets/projects/<slug>/logo.svg) -->
+  <section class="scene project" id="p1" data-mark="ninox" data-name="Ninox">
+    <article class="card" style="--c:#dab575">
+      <div class="card__top"><span class="card__num">01</span><div class="chips label"><span>Desktop app</span><span>Rust</span><span>Iced</span></div></div>
+      <div><h2>Ninox</h2><p>A native desktop agent orchestrator. It runs its own orchestrator engine, with a SQLite store and an HTTP/WebSocket API, behind a GPU-accelerated UI. No Electron, no bundled browser.</p>
+        <div class="card__links"><a class="btn" data-open href="https://github.com/Made-by-Moonlight/ninox">View on GitHub ↗</a></div></div>
+    </article>
+  </section>
+
+  <section class="scene project" id="p2" data-mark="plumage" data-name="Plumage">
+    <article class="card" style="--c:#a86df2">
+      <div class="card__top"><span class="card__num">02</span><div class="chips label"><span>Orchestrator</span><span>Rust</span><span>Flutter</span></div></div>
+      <div><h2>Plumage</h2><p>A swarm orchestrator, sibling to Ninox. Agents, called plumes, share one board of work and verification items. Each plume holds its item on a lease, and no plume can verify work it built.</p>
+        <div class="card__links"><a class="btn" data-open href="https://github.com/Made-by-Moonlight/plumage">View on GitHub ↗</a></div></div>
+    </article>
+  </section>
+
+  <section class="scene project" id="p3" data-mark="grim" data-name="Grim">
+    <article class="card" style="--c:#29e0f0">
+      <div class="card__top"><span class="card__num">03</span><div class="chips label"><span>Game</span><span>Godot 4</span><span>Open world</span></div></div>
+      <div><h2>Grim</h2><p>A tale of life. A 3D open-world game about Life, a small, hopeful spirit with a 2.2 m scythe, bringing colour back to a bleak land. Built with Godot 4, Jolt Physics and Terrain3D.</p></div>
+    </article>
+  </section>
+
+  <section class="scene contact" id="contact" data-mark="owl" data-name="Say hi">
+    <p class="about">I build the tools I wish existed, apps I actually use, and the odd game for fun. Most of it starts as a late-night itch. If it scratches yours too, it's all open.</p>
+    <h2 class="glow" aria-label="Say hi">Say hi</h2>
+    <div class="links"><a href="https://github.com/Made-by-Moonlight">GitHub</a></div>
+    <footer class="foot label"><span>© 2026 Made by Moonlight</span><span>Made after dark</span></footer>
+  </section>
+</main>
+
+<script>
+/* Fallback, in a classic script so it runs even when the module can't
+   (e.g. the page was opened as a file:// URL): show the text and a static owl. */
+setTimeout(() => document.body.classList.add('is-ready'), 2600);
+addEventListener('load', () => setTimeout(() => {
+  if (window.__stageReady) return;
+  document.body.classList.add('is-ready');
+  document.querySelector('.stage__box').insertAdjacentHTML('beforeend',
+    '<img src="assets/brand/owl-heart.svg" alt="" style="position:absolute;inset:0;width:100%;height:100%">');
+  const note = document.createElement('p');
+  note.className = 'fallback-note label';
+  note.innerHTML = location.protocol === 'file:'
+    ? 'Animations are off: this page was opened as a file. In the project folder run <code>python3 -m http.server</code>, then open <code>localhost:8000/designs/g-moonlit-stage.html</code>'
+    : 'Animations could not load. Check the browser console.';
+  document.body.appendChild(note);
+}, 1500));
+</script>
+<script type="module">
+import { Mark, Sky, heartWipe } from './js/owl.js';
+
+const MARKS = {
+  owl: 'assets/brand/owl-heart.svg',
+  ninox: 'assets/projects/ninox/logo.svg',
+  plumage: 'assets/projects/plumage/logo.svg',
+  grim: 'assets/projects/grim/logo.svg',
+};
+
+// show the page text even if a logo fails to load
+setTimeout(() => document.body.classList.add('is-ready'), 2600);
+
+const box = document.querySelector('.stage__box');
+const sky = new Sky(document.querySelector('.sky'));
+const halo = document.querySelector('.stage__halo');
+const scenes = [...document.querySelectorAll('.scene')];
+const marks = Object.fromEntries(await Promise.all(
+  Object.entries(MARKS).map(async ([key, url]) => [key, await Mark.load(url, box)])));
+window.__stageReady = true;
+
+/* ---- stage: one logo at a time, in a strict order ----
+   1. the current logo plays its exit, 2. the stage moves (only if the scene kind changes:
+   home / project / contact), 3. the next logo plays its entrance. If the wanted scene changes
+   meanwhile (fast scrolling), the entrance in progress is cut short and we go straight to the
+   latest scene: no queue of exits. */
+let current = null, wanted = { mark: 'owl', kind: 'home' }, busy = false, first = true;
+let changed = () => {};
+function tintHalo(mark) {
+  const c = mark.colors();
+  for (let i = 0; i < 5; i++) halo.style.setProperty(`--h${i + 1}`, c[i % c.length]);
+}
+const moved = () => new Promise((res) => {
+  const done = () => { box.removeEventListener('transitionend', end); clearTimeout(t); res(); };
+  const end = (e) => { if (e.target === box && e.propertyName === 'width') done(); };
+  box.addEventListener('transitionend', end);
+  const t = setTimeout(done, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 1100);
+});
+function want(mark, kind) {
+  wanted = { mark, kind };
+  changed();
+  if (!busy) sync();
+}
+async function sync() {
+  busy = true;
+  for (;;) {
+    const { mark: key, kind } = wanted, next = marks[key];
+    if (current === next && document.body.dataset.stage === kind) break;
+    if (current && current !== next) { await current.leave(); current = null; continue; }
+    if (document.body.dataset.stage !== kind) {
+      document.body.dataset.stage = kind;
+      await moved();
+      continue;                       // the wanted scene may have changed while moving
+    }
+    current = next;
+    tintHalo(next);
+    const interrupted = new Promise((res) => { changed = res; });
+    await Promise.race([first ? next.intro(sky) : next.enter(sky), interrupted]);
+    first = false; changed = () => {};
+  }
+  busy = false;
+}
+
+/* ---- intro ---- */
+want('owl', 'home');
+
+/* ---- which scene is on screen ---- */
+const dots = document.querySelector('.dots');
+scenes.forEach((s, i) => {
+  const li = document.createElement('li');
+  li.innerHTML = `<button aria-label="${s.dataset.name}"></button>`;
+  li.firstChild.addEventListener('click', () => s.scrollIntoView());
+  dots.appendChild(li);
+});
+const num = document.querySelector('.where__num'), name = document.querySelector('.where__name');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const i = scenes.indexOf(e.target), s = e.target;
+    document.body.dataset.kind = s.classList.contains('project') ? 'project' : s.classList.contains('contact') ? 'contact' : 'home';
+    num.textContent = String(i).padStart(2, '0');
+    name.textContent = s.dataset.name;
+    dots.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-current', k === i));
+    want(s.dataset.mark, document.body.dataset.kind);
+  });
+}, { rootMargin: '-50% 0px -50% 0px' }); // active = the scene crossing the middle of the screen
+scenes.forEach((s) => io.observe(s));
+
+/* ---- project links: the owl heart wipes over the page in the card's colour, then we go.
+   Modified clicks (new tab, etc.) are left alone. Coming back with the browser's back button
+   restores the page from its cache with the cover still on, so uncover it then. */
+let leaving = null;
+document.querySelectorAll('[data-open]').forEach((link) => link.addEventListener('click', async (e) => {
+  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (leaving) return;
+  const r = link.getBoundingClientRect();
+  const color = getComputedStyle(link.closest('.card')).getPropertyValue('--c').trim();
+  leaving = heartWipe(marks.owl, { color, x: r.left + r.width / 2, y: r.top + r.height / 2 });
+  await leaving.cover();
+  location.href = link.href;
+}));
+addEventListener('pageshow', (e) => {
+  if (e.persisted && leaving) { const w = leaving; leaving = null; w.uncover(); }
+});
+
+/* ---- "Say hi": letters catch the logo colours as the pointer passes ---- */
+const glow = document.querySelector('.glow');
+const colours = ['#3b9bff', '#9b45f5', '#ff3d8f', '#ff9a3c', '#ffd93b'];
+glow.innerHTML = glow.textContent.split(' ').map((word) =>
+  `<span class="word" aria-hidden="true">${[...word].map((ch) => `<span>${ch}</span>`).join('')}</span>`).join(' ');
+glow.querySelectorAll('.word span').forEach((s, i) => {
+  s.style.setProperty('--rot', `${(i % 2 ? 1 : -1) * 4}deg`);
+  s.addEventListener('pointerenter', () => {
+    s.style.color = colours[(Math.random() * colours.length) | 0];
+    s.classList.add('lit');
+    clearTimeout(s._t);
+    s._t = setTimeout(() => { s.classList.remove('lit'); s.style.color = ''; }, 900);
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F · Moonbeam — Made by Moonlight</title>
+<link rel="icon" href="../assets/brand/owl-heart.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Direction F — Moonbeam
+   Two colours: ink and moon. The hero is dark until your cursor becomes a
+   beam of moonlight that reveals a hidden, full-colour layer underneath, with
+   secret notes to find. Below: work cards that stack as you scroll, an
+   outlined marquee that runs with your scroll, and a sign-off whose letters
+   light up in the logo colours when you touch them.
+   ========================================================================== */
+:root{
+  --ink:#0c0c10; --ink-2:#17171e; --moon:#f4efd8; --dim:#8b8a95;
+  --blue:#3b9bff; --violet:#9b45f5; --pink:#ff3d8f; --orange:#ff9a3c; --yellow:#ffd93b;
+  --display:Syne,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,monospace;
+  --ease:cubic-bezier(.2,.7,0,1);
+}
+*{box-sizing:border-box}
+html{background:var(--ink)}
+body{margin:0;color:var(--moon);font:400 16px/1.6 var(--mono);overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.label{font:500 .72rem/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.pad{padding-inline:clamp(1.25rem,3vw,2.5rem)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding-block:1.1rem;pointer-events:none}
+.nav > *{pointer-events:auto}
+.nav__brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.05rem/1 var(--display);letter-spacing:-.01em}
+.nav__brand img{width:34px}
+.nav ul{list-style:none;display:flex;gap:.4rem;margin:0;padding:.3rem;background:#0c0c10cc;backdrop-filter:blur(8px);border:1px solid #ffffff1f;border-radius:99px}
+.nav ul a{display:block;padding:.45rem .95rem;border-radius:99px;text-decoration:none;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.nav ul a:hover{background:var(--moon);color:var(--ink)}
+
+/* ---------- hero: dark layer + moonlit layer revealed by a soft beam ---------- */
+.beam{position:relative;height:100vh;min-height:620px;overflow:hidden;cursor:none;touch-action:pan-y;
+  --x:70%;--y:45%;--r:180px}
+.layer{position:absolute;inset:0;display:grid;align-content:center;padding-top:3rem}
+.layer h1{margin:0;font:800 clamp(3.6rem,13.2vw,13.5rem)/.86 var(--display);letter-spacing:-.045em;text-transform:uppercase}
+.layer h1 span{display:block}
+.layer h1 span:nth-child(2){padding-left:12vw}
+.layer .sub{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-top:2.5rem}
+.layer .sub p{margin:0;max-width:24rem}
+
+.layer--dark h1{color:transparent;-webkit-text-stroke:1px #f4efd833}
+.layer--dark .sub{color:var(--dim)}
+
+.layer--lit{background:var(--moon);color:var(--ink);
+  -webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 55%,transparent 100%);
+          mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 55%,transparent 100%)}
+.layer--lit h1 span:nth-child(1){color:var(--violet)}
+.layer--lit h1 span:nth-child(2){color:var(--pink)}
+.layer--lit h1 span:nth-child(3){color:var(--blue)}
+/* colour shapes that only exist in the light */
+.blob{position:absolute;border-radius:50%;z-index:-1}
+.layer--lit{isolation:isolate}
+.b1{width:26vw;aspect-ratio:1;background:var(--yellow);right:6vw;top:12vh}
+.b2{width:14vw;aspect-ratio:1;background:var(--orange);left:38vw;bottom:8vh}
+.b3{width:9vw;aspect-ratio:1;background:var(--blue);left:8vw;top:16vh}
+/* secret notes */
+.secret{position:absolute;font:500 .78rem/1.3 var(--mono);letter-spacing:.06em;background:var(--ink);color:var(--moon);padding:.35rem .6rem;border-radius:6px;transform:rotate(var(--rot,0deg))}
+.s1{left:14%;top:22%;--rot:-4deg}
+.s2{right:12%;bottom:18%;--rot:3deg}
+.s3{left:56%;top:14%;--rot:6deg}
+
+.hint{position:absolute;left:50%;bottom:1.75rem;transform:translateX(-50%);color:var(--dim);display:flex;gap:.6rem;align-items:center;z-index:2;pointer-events:none}
+.hint i{width:9px;height:9px;border-radius:50%;background:var(--moon);box-shadow:0 0 14px var(--moon)}
+
+/* ---------- intro statement ---------- */
+.intro{padding-block:clamp(6rem,16vh,10rem);display:grid;grid-template-columns:1fr 2.2fr;gap:2rem;border-bottom:1px solid #ffffff1a}
+.intro p{margin:0;font:700 clamp(1.7rem,3.4vw,3rem)/1.12 var(--display);letter-spacing:-.02em}
+.intro p mark{background:none;color:var(--yellow)}
+
+/* ---------- stacked work cards ---------- */
+.stack{padding-block:6rem 10vh}
+.stack__head{display:flex;justify-content:space-between;align-items:end;margin-bottom:2rem;gap:1rem;flex-wrap:wrap}
+.stack__head h2{margin:0;font:800 clamp(2.6rem,6vw,5rem)/.9 var(--display);letter-spacing:-.04em;text-transform:uppercase}
+.card{position:sticky;top:calc(5.5rem + var(--n) * 1.4rem);min-height:72vh;margin-bottom:6vh;border-radius:28px;
+  background:var(--c);color:var(--ink);display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;padding:clamp(1.5rem,3.5vw,3rem);
+  transform-origin:50% 0;box-shadow:0 -20px 60px #0c0c1066}
+.card__meta{display:flex;flex-direction:column;justify-content:space-between;gap:2rem}
+.card__num{font:800 clamp(4rem,10vw,9rem)/.8 var(--display);letter-spacing:-.05em}
+.card h3{margin:0 0 .5rem;font:800 clamp(1.8rem,3.6vw,3.2rem)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase}
+.card p{margin:0;max-width:26rem}
+.card__photo{border-radius:18px;background:#0c0c101f;border:1.5px dashed #0c0c1066;display:grid;place-items:center;min-height:260px}
+.btn{display:inline-flex;align-items:center;gap:.6rem;margin-top:1.25rem;border:1.5px solid var(--ink);padding:.75rem 1.2rem;border-radius:99px;background:var(--ink);color:var(--moon);text-decoration:none;font-size:.85rem}
+.btn:hover{background:var(--moon);color:var(--ink)}
+.btn--ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--moon)}
+.card__links{display:flex;gap:.6rem;flex-wrap:wrap}
+.card__tag{display:block;margin-bottom:.75rem;opacity:.75}
+
+/* ---------- scroll-driven outlined marquee ---------- */
+.marquee{overflow:hidden;padding-block:2.5rem;border-block:1px solid #ffffff1a;white-space:nowrap}
+.marquee__row{display:inline-block;font:800 clamp(3rem,9vw,8rem)/1 var(--display);letter-spacing:-.03em;text-transform:uppercase;
+  color:transparent;-webkit-text-stroke:1.5px var(--moon);will-change:transform}
+.marquee__row b{color:var(--moon);-webkit-text-stroke:0}
+.marquee__row .dot{display:inline-block;width:.32em;height:.32em;border-radius:50%;margin:0 .4em;vertical-align:middle;background:var(--c)}
+
+/* ---------- sign-off: letters light up on touch ---------- */
+.signoff{min-height:90vh;display:grid;align-content:center;justify-items:center;text-align:center;padding-block:8rem 4rem}
+.signoff h2{margin:0 0 1.5rem;font:800 clamp(5rem,24vw,22rem)/.8 var(--display);letter-spacing:-.06em;text-transform:uppercase;user-select:none}
+.signoff h2 span{display:inline-block;transition:color .5s,transform .5s var(--ease)}
+.signoff h2 span.lit{transition:color 0s,transform .2s var(--ease);transform:translateY(-.06em) rotate(var(--rot))}
+.signoff .mail{font:700 clamp(1.2rem,2.6vw,2rem)/1 var(--display);text-decoration:none;border-bottom:2px solid var(--moon);padding-bottom:.25rem}
+.signoff .mail:hover{color:var(--yellow);border-color:var(--yellow)}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;padding-block:1.5rem;color:var(--dim);border-top:1px solid #ffffff1a}
+
+@media (max-width:760px){
+  .nav__brand span{display:none}
+  .layer h1 span:nth-child(2){padding-left:0}
+  .intro{grid-template-columns:1fr}
+  .card{grid-template-columns:1fr;top:calc(4.5rem + var(--n) * .9rem)}
+  .card__photo{min-height:200px}
+  .b1{width:46vw}.b2{width:24vw}.b3{width:16vw}
+}
+@media (prefers-reduced-motion:reduce){
+  .signoff h2 span,.signoff h2 span.lit{transition:none;transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav pad" aria-label="Main">
+  <a class="nav__brand" href="#" aria-label="Made by Moonlight home"><img src="../assets/brand/owl-heart.svg" alt=""><span>Made by Moonlight</span></a>
+  <ul><li><a href="#work">Projects</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<main>
+  <!-- HERO: the moonlit layer sits on top, masked to a soft circle at the pointer -->
+  <section class="beam" aria-label="Introduction">
+    <div class="layer layer--dark pad">
+      <h1><span>Made</span><span>by</span><span>Moonlight</span></h1>
+      <div class="sub label"><p>Software I make for me, shared with you. Sometimes games.</p><p>Open source · Built after hours</p></div>
+    </div>
+    <div class="layer layer--lit pad" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <span class="secret s1">psst, it compiles</span>
+      <span class="secret s2">made at 2am, probably</span>
+      <span class="secret s3">works on my machine ✦</span>
+      <h1><span>Made</span><span>by</span><span>Moonlight</span></h1>
+      <div class="sub label"><p>Software I make for me, shared with you. Sometimes games.</p><p>Open source · Built after hours</p></div>
+    </div>
+    <div class="hint label"><i></i>Move your light around</div>
+  </section>
+
+  <section class="intro pad" id="about">
+    <span class="label" style="color:var(--dim)">(About)</span>
+    <p>I build the tools I wish existed, apps I actually use, and the odd <mark>game</mark> for fun. Most of it starts as a late-night itch. If it scratches yours too, it's all open.</p>
+  </section>
+
+  <!-- WORK: cards stick and stack as you scroll -->
+  <section class="stack pad" id="work">
+    <div class="stack__head"><h2>Things<br>I&#39;ve made</h2><span class="label" style="color:var(--dim)">Tools · Apps · Games</span></div>
+    <article class="card" style="--n:0;--c:var(--blue)">
+      <div class="card__meta"><span class="card__num">01</span><div><span class="label card__tag">Tool · [Rust · CLI]</span><h3>Project name</h3><p>What it does in one line: the problem I had, and how this fixes it.</p><div class="card__links"><a class="btn" href="#">Try it ↗</a><a class="btn btn--ghost" href="#">Source ↗</a></div></div></div>
+      <div class="card__photo label">Screenshot</div>
+    </article>
+    <article class="card" style="--n:1;--c:var(--violet)">
+      <div class="card__meta"><span class="card__num">02</span><div><span class="label card__tag">Game · [Godot · Playable in browser]</span><h3>Game name</h3><p>A hobby game. The idea in a line, plus the jam or engine it was made with.</p><div class="card__links"><a class="btn" href="#">Try it ↗</a><a class="btn btn--ghost" href="#">Source ↗</a></div></div></div>
+      <div class="card__photo label">Gameplay</div>
+    </article>
+    <article class="card" style="--n:2;--c:var(--pink)">
+      <div class="card__meta"><span class="card__num">03</span><div><span class="label card__tag">App · [TypeScript · Web app]</span><h3>Project name</h3><p>What it does in one line, and why I keep using it every day.</p><div class="card__links"><a class="btn" href="#">Try it ↗</a><a class="btn btn--ghost" href="#">Source ↗</a></div></div></div>
+      <div class="card__photo label">Screenshot</div>
+    </article>
+    <article class="card" style="--n:3;--c:var(--orange)">
+      <div class="card__meta"><span class="card__num">04</span><div><span class="label card__tag">Library · [Python · Package]</span><h3>Project name</h3><p>What it does in one line, and who else might find it handy.</p><div class="card__links"><a class="btn" href="#">Try it ↗</a><a class="btn btn--ghost" href="#">Source ↗</a></div></div></div>
+      <div class="card__photo label">Code sample</div>
+    </article>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__row">Side projects<span class="dot" style="--c:var(--blue)"></span><b>Open source</b><span class="dot" style="--c:var(--violet)"></span>Tools<span class="dot" style="--c:var(--pink)"></span><b>Games</b><span class="dot" style="--c:var(--orange)"></span>After hours<span class="dot" style="--c:var(--yellow)"></span><b>Works on my machine</b><span class="dot" style="--c:var(--blue)"></span>Side projects<span class="dot" style="--c:var(--blue)"></span><b>Open source</b><span class="dot" style="--c:var(--violet)"></span>Tools<span class="dot" style="--c:var(--pink)"></span><b>Games</b><span class="dot" style="--c:var(--orange)"></span>After hours<span class="dot" style="--c:var(--yellow)"></span><b>Works on my machine</b><span class="dot" style="--c:var(--blue)"></span></div>
+  </div>
+
+  <!-- SIGN-OFF: letters catch the colour as the pointer passes -->
+  <section class="signoff pad" id="contact">
+    <span class="label" style="color:var(--dim);margin-bottom:1rem">(Found a bug? Got an idea?)</span>
+    <h2 class="glow" aria-label="Say hi">Say hi</h2>
+    <a class="mail" href="https://github.com/">[github.com/you]</a>
+  </section>
+  <footer class="foot pad label"><span>© 2026 Made by Moonlight</span><span><a href="#">GitHub</a> · <a href="#">itch.io</a> · <a href="#">Email</a></span></footer>
+</main>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  /* ---- moonbeam: follows the pointer; drifts by itself until touched ---- */
+  const beam = document.querySelector('.beam');
+  let tx = 0, ty = 0, x = 0, y = 0, r = 0, tr = 180, touched = false;
+  const place = () => { const b = beam.getBoundingClientRect(); tx = x = b.width * .7; ty = y = b.height * .42; };
+  place();
+  beam.addEventListener('pointermove', (e) => {
+    const b = beam.getBoundingClientRect(); tx = e.clientX - b.left; ty = e.clientY - b.top; touched = true;
+  });
+  beam.addEventListener('pointerdown', () => { tr = 300; });
+  addEventListener('pointerup', () => { tr = innerWidth < 760 ? 130 : 180; });
+  tr = innerWidth < 760 ? 130 : 180; r = reduce ? tr : 0;
+
+  (function frame(t) {
+    if (!touched && !reduce) {
+      // idle: a slow figure-of-eight so phones and first-time visitors see the effect
+      const b = beam.getBoundingClientRect();
+      tx = b.width * (.5 + .3 * Math.sin(t / 2600));
+      ty = b.height * (.45 + .18 * Math.sin(t / 1300));
+    }
+    const k = reduce ? 1 : .14;
+    x = lerp(x, tx, k); y = lerp(y, ty, k); r = lerp(r, tr, reduce ? 1 : .08);
+    beam.style.setProperty('--x', x + 'px'); beam.style.setProperty('--y', y + 'px'); beam.style.setProperty('--r', r + 'px');
+    if (!reduce || touched) requestAnimationFrame(frame);
+  })(0);
+  if (reduce) beam.addEventListener('pointermove', () => requestAnimationFrame(() => {
+    beam.style.setProperty('--x', tx + 'px'); beam.style.setProperty('--y', ty + 'px');
+  }));
+
+  /* ---- stacked cards: earlier cards shrink and dim as the next one covers them ---- */
+  const cards = [...document.querySelectorAll('.card')];
+  function stack() {
+    cards.forEach((c, i) => {
+      const next = cards[i + 1];
+      if (!next) return;
+      const p = Math.min(1, Math.max(0, 1 - (next.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight));
+      c.style.transform = `scale(${1 - p * .06})`;
+      c.style.filter = `brightness(${1 - p * .35})`;
+    });
+  }
+
+  /* ---- marquee: moves with scroll, speeds up with scroll velocity ---- */
+  const row = document.querySelector('.marquee__row');
+  let last = scrollY, vel = 0, off = 0;
+  function marquee() {
+    vel = lerp(vel, scrollY - last, .1); last = scrollY;
+    off -= reduce ? 0 : .4 + Math.abs(vel) * .5;
+    const w = row.scrollWidth / 2;
+    if (-off > w) off += w;
+    row.style.transform = `translate3d(${off}px,0,0) skewX(${reduce ? 0 : Math.max(-12, Math.min(12, -vel * .4))}deg)`;
+  }
+
+  /* ---- sign-off: letters catch a logo colour as the pointer passes ---- */
+  const glow = document.querySelector('.glow');
+  const colors = ['var(--blue)', 'var(--violet)', 'var(--pink)', 'var(--orange)', 'var(--yellow)'];
+  glow.innerHTML = [...glow.textContent].map((ch) => ch === ' ' ? ' ' : `<span aria-hidden="true">${ch}</span>`).join('');
+  glow.querySelectorAll('span').forEach((s, i) => {
+    s.style.setProperty('--rot', `${(i % 2 ? 1 : -1) * 4}deg`);
+    s.addEventListener('pointerenter', () => {
+      s.style.color = colors[(Math.random() * colors.length) | 0];
+      s.classList.add('lit');
+      clearTimeout(s._t);
+      s._t = setTimeout(() => { s.classList.remove('lit'); s.style.color = ''; }, 900);
+    });
+  });
+
+  (function loop() { stack(); marquee(); requestAnimationFrame(loop); })();
+})();
+</script>
+</body>
+</html>

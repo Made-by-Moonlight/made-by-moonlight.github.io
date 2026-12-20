@@ -1,0 +1,21 @@
+{
+  "about": "Plumage fans out from the base: the quills draw up from the bottom point, then each feather unfolds round the base (cyan, orange, violet), a ribbon in its colour running up its quill.",
+  "colors": ["#09c8d7", "#9d5aef", "#efaa59"],
+  "enter": { "done": 1550, "beats": [
+    { "at": 0, "do": "wipe", "parts": "#quills", "angle": -90, "dur": 700, "ease": "out" },
+    { "at": 150, "do": "trail", "points": [[507, 964], [330, 640], [141, 309]], "color": "#09c8d7", "width": 0.05, "dur": 900, "len": 0.45 },
+    { "at": 260, "do": "trail", "points": [[507, 964], [509, 590], [511, 216]], "color": "#9d5aef", "width": 0.05, "dur": 900, "len": 0.45 },
+    { "at": 370, "do": "trail", "points": [[507, 964], [690, 640], [880, 312]], "color": "#efaa59", "width": 0.05, "dur": 900, "len": 0.45 },
+    { "at": 350, "do": "grow", "parts": "#feather-cyan", "origin": [507, 964], "from": { "rotate": 28, "scale": 0.9 }, "dur": 850, "ease": "back" },
+    { "at": 450, "do": "grow", "parts": "#feather-orange", "origin": [507, 964], "from": { "rotate": -28, "scale": 0.9 }, "dur": 850, "ease": "back" },
+    { "at": 550, "do": "grow", "parts": "#feather-violet", "origin": [507, 964], "from": { "scale": 0.82 }, "dur": 850, "ease": "back" },
+    { "at": 1400, "do": "shine" },
+    { "at": 1450, "do": "burst", "n": 40, "speed": 0.8 }
+  ]},
+  "exit": { "done": 600, "beats": [
+    { "at": 0, "do": "grow", "parts": "#feather-violet", "origin": [507, 964], "from": { "scale": 0.85 }, "out": true, "dur": 380 },
+    { "at": 60, "do": "grow", "parts": "#feather-cyan", "origin": [507, 964], "from": { "rotate": 24, "scale": 0.9 }, "out": true, "dur": 380 },
+    { "at": 60, "do": "grow", "parts": "#feather-orange", "origin": [507, 964], "from": { "rotate": -24, "scale": 0.9 }, "out": true, "dur": 380 },
+    { "at": 200, "do": "wipe", "parts": "#quills", "angle": 90, "out": true, "dur": 380, "ease": "in" }
+  ]}
+}
